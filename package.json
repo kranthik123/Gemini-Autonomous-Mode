@@ -1,0 +1,35 @@
+{
+  "name": "autonomous-mode",
+  "version": "1.0.0",
+  "description": "AUTONOMOUS MODE — A persistent orchestration, verification, convergence, and completeness framework for Gemini CLI",
+  "main": "dist/orchestrator/daemon.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/orchestrator/daemon.js",
+    "install-extension": "bash scripts/install.sh",
+    "test": "node --test dist/**/*.test.js",
+    "clean": "rm -rf dist"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "geminiCliCompatibility": ">=0.1.0 <2.0.0",
+  "keywords": [
+    "gemini-cli",
+    "extension",
+    "autonomous",
+    "orchestration",
+    "verification"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.7.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

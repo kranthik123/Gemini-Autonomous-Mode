@@ -1,0 +1,90 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}session-start.js",
+            "name": "autonomous-mode-session-start",
+            "timeout": 30000,
+            "description": "Initialize AUTONOMOUS MODE session, load or create state, detect resumable sessions"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}session-end.js",
+            "name": "autonomous-mode-session-end",
+            "timeout": 30000,
+            "description": "Generate final report, persist state, shut down orchestrator"
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "matcher": ".*",
+        "sequential": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}before-agent.js",
+            "name": "autonomous-mode-before-agent",
+            "timeout": 10000,
+            "description": "Inject orchestration context and task graph state into the prompt"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": ".*",
+        "sequential": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}after-agent.js",
+            "name": "autonomous-mode-after-agent",
+            "timeout": 15000,
+            "description": "Parse response, update task state, queue validation, drive autonomous loop"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": ".*",
+        "sequential": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}before-tool.js",
+            "name": "autonomous-mode-before-tool",
+            "timeout": 10000,
+            "description": "Classify tool calls, enforce safety guards, record intent"
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": ".*",
+        "sequential": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ${extensionPath}${/}dist${/}hooks${/}after-tool.js",
+            "name": "autonomous-mode-after-tool",
+            "timeout": 10000,
+            "description": "Capture tool results as evidence, trigger recovery on failure"
+          }
+        ]
+      }
+    ]
+  }
+}

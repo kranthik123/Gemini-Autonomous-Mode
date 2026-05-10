@@ -1,0 +1,6 @@
+{
+  "name": "autonomous-mode",
+  "version": "1.0.0",
+  "description": "AUTONOMOUS MODE — Persistent orchestration, verification, convergence, and completeness framework that transforms Gemini CLI into a long-horizon autonomous execution system.",
+  "contextFileName": "GEMINI.md"
+}
