@@ -1,6 +1,17 @@
 {
   "name": "autonomous-mode",
   "version": "1.0.0",
-  "description": "AUTONOMOUS MODE — Persistent orchestration, verification, convergence, and completeness framework that transforms Gemini CLI into a long-horizon autonomous execution system.",
-  "contextFileName": "GEMINI.md"
+  "displayName": "Gemini Autonomous Mode",
+  "description": "AUTONOMOUS MODE — Multi-agent orchestration, verification, convergence, and completeness framework that transforms Gemini CLI into a long-horizon autonomous execution system.",
+  "author": "kranthik123",
+  "repository": "https://github.com/kranthik123/Gemini-Autonomous-Mode",
+  "license": "MIT",
+  "contextFileName": "GEMINI.md",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "extensionsPath": "./dist",
+  "compatibility": {
+    "geminiCli": ">=0.1.0 <2.0.0"
+  }
 }

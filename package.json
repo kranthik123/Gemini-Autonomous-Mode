@@ -1,35 +1,56 @@
 {
-  "name": "autonomous-mode",
+  "name": "gemini-autonomous-mode",
   "version": "1.0.0",
-  "description": "AUTONOMOUS MODE — A persistent orchestration, verification, convergence, and completeness framework for Gemini CLI",
+  "description": "AUTONOMOUS MODE — Multi-agent orchestration, verification, convergence, and completeness framework for Gemini CLI",
   "main": "dist/orchestrator/daemon.js",
   "type": "commonjs",
-  "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "start": "node dist/orchestrator/daemon.js",
-    "install-extension": "bash scripts/install.sh",
-    "test": "node --test dist/**/*.test.js",
-    "clean": "rm -rf dist"
+  "author": "kranthik123",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kranthik123/Gemini-Autonomous-Mode"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
-  "geminiCliCompatibility": ">=0.1.0 <2.0.0",
   "keywords": [
     "gemini-cli",
     "extension",
     "autonomous",
     "orchestration",
-    "verification"
+    "verification",
+    "multi-agent",
+    "ai",
+    "typescript"
   ],
-  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "dev": "tsc --watch",
+    "start": "node dist/orchestrator/daemon.js",
+    "self-test": "node dist/orchestrator/daemon.js --self-test",
+    "install-extension": "bash scripts/install.sh",
+    "uninstall-extension": "bash scripts/uninstall.sh",
+    "test": "node --test dist/tests/*.test.js",
+    "lint": "eslint src/**/*.ts || true",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rm -rf dist"
+  },
   "dependencies": {
-    "better-sqlite3": "^11.7.0"
+    "better-sqlite3": "^11.7.0",
+    "commander": "^14.0.0",
+    "semver": "^7.7.1",
+    "uuid": "^11.0.0",
+    "zod": "^3.24.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.10.0",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.6.0",
     "typescript": "^5.7.0"
   }
 }
